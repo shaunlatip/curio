@@ -39,9 +39,6 @@ export default function DetailView({
   onAttach?: (a: Extract<Attachment, { kind: "artist" | "movement" }>) => void;
 }) {
   const calm = useCalmScore(artwork);
-  // Off by default — the overlay is a planning aid, not something to greet
-  // every artwork with. Opt in from the panel toggle below.
-  const [showSafeZone, setShowSafeZone] = useState(false);
 
   // Blur-up gate: the hi-res stays hidden until it has *fully* decoded, so it
   // never paints in top-to-bottom. All of this is keyed on the image URL, so
@@ -140,9 +137,6 @@ export default function DetailView({
   useEffect(() => {
     body.current?.scrollTo({ top: 0 });
   }, [src]);
-
-  const rect = calm?.rect;
-  const hasSafeZone = !!rect && rect.w > 0 && rect.h > 0;
 
   // Known dims (AIC/CMA, the majority) let us reserve the exact picture box
   // ahead of load; the thumb then fills it at full size instead of the frame
@@ -341,21 +335,6 @@ export default function DetailView({
                 Full size didn&rsquo;t load, showing the preview
               </span>
             )}
-            {hasSafeZone && showSafeZone && (
-              <div
-                className="animate-fade pointer-events-none absolute border border-accent"
-                style={{
-                  left: `${rect.x * 100}%`,
-                  top: `${rect.y * 100}%`,
-                  width: `${rect.w * 100}%`,
-                  height: `${rect.h * 100}%`,
-                }}
-              >
-                <span className="caption absolute left-0 top-0 -translate-y-full bg-paper px-1 text-accent">
-                  Calmest area
-                </span>
-              </div>
-            )}
           </div>
         </div>
         {/* Phone: one column under the picture, with the actions moved up
@@ -482,24 +461,6 @@ export default function DetailView({
               </dd>
             </div>
           </dl>
-
-          {hasSafeZone && (
-            <label className="mt-6 flex cursor-pointer select-none items-center gap-2 border-t border-ink pt-4 text-[13px] max-md:order-3">
-              <input
-                type="checkbox"
-                checked={showSafeZone}
-                onChange={() => setShowSafeZone((v) => !v)}
-                className="peer sr-only"
-              />
-              <span
-                aria-hidden
-                className={`block h-3 w-3 border border-ink transition-colors duration-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
-                  showSafeZone ? "bg-accent" : "bg-paper"
-                }`}
-              />
-              Show calmest area
-            </label>
-          )}
 
           {actions && (
             <div className="mt-8 flex flex-col gap-2 border-t border-ink pt-4 max-md:order-1 max-md:mt-6">
