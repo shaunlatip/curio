@@ -30,6 +30,9 @@
          *
          * v8: the button reads "Ask Curio" (wider, same right edge); "Looking for
          * cats with attitude." holds ~50% longer; the note holds ~30% longer.
+         *
+         * v9: no elapsed-seconds counter (it ran 1s to 44s in the status line and
+         * under the search caption); everything else is unchanged.
          */
         const CX = 1280;
         const CY = 856;
@@ -220,21 +223,17 @@
           { opacity: 1, y: 0, duration: 0.3, ease: OUT, stagger: 0.09, immediateRender: false },
           Gi + 0.6,
         );
-        tl.fromTo(["#status-mask", "#status-elapsed"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, Gi + 1.1);
+        tl.fromTo("#status-mask", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, Gi + 1.1);
         flipHalf("x", Gi + 1.45, 0.6); // thinking: the slow flip
 
-        // elapsed clock: 1s at the first line, 44s (the real run) as the exhibit lands
+        // clock that drives the first chip's count (the on-screen seconds counter was cut in v9)
         const CLOCK_A = Gi + 0.6;
         const CLOCK_B = S.done + 0.55;
         const clock = { t: CLOCK_A };
-        const elapsedEls = [$("status-elapsed"), $("cap-elapsed")];
         const chip1 = $("chip1");
         const COUNT_A = S.search + 1.1;
         const COUNT_B = S.search + 2.9;
         const renderClock = (t) => {
-          const p = Math.min(1, Math.max(0, (t - CLOCK_A) / (CLOCK_B - CLOCK_A)));
-          const secs = Math.max(1, Math.round(p * 44));
-          elapsedEls.forEach((el) => (el.textContent = secs + "s"));
           const q = Math.min(1, Math.max(0, (t - COUNT_A) / (COUNT_B - COUNT_A)));
           chip1.textContent = Math.round(q * 138) + " works";
         };
