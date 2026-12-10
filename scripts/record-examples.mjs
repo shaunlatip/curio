@@ -33,7 +33,7 @@ if (examples.length === 0) throw new Error("no examples parsed from src/lib/exam
 // mirrors src/lib/thumb.ts
 const smallThumb = (a) =>
   a.source === "aic" || a.source === "smk"
-    ? a.imageThumb.replace(/\/full\/[^/]+\//, "/full/!240,240/")
+    ? a.imageThumb.replace(/\/full\/[^/]+\//, "/full/240,/")
     : a.imageThumb;
 
 async function record(ex) {
