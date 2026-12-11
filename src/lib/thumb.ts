@@ -6,10 +6,14 @@ import type { Artwork } from "@/lib/types";
  * IIIF, so the size segment can be rewritten; the other museums have no sizing
  * hook and their ~800px thumbnail is used as-is (the browser caches it for the
  * wall anyway).
+ *
+ * Width-only (`240,`) on purpose. It is IIIF level 1, so every server must
+ * accept it. AIC's IIIF host started rejecting the level 2 best-fit form
+ * (`!240,240`) with a 403 "IIIF allowlist policy" in December 2026.
  */
-export function smallThumb(artwork: Pick<Artwork, "source" | "imageThumb">, box = 240): string {
+export function smallThumb(artwork: Pick<Artwork, "source" | "imageThumb">, width = 240): string {
   if (artwork.source === "aic" || artwork.source === "smk") {
-    return artwork.imageThumb.replace(/\/full\/[^/]+\//, `/full/!${box},${box}/`);
+    return artwork.imageThumb.replace(/\/full\/[^/]+\//, `/full/${width},/`);
   }
   return artwork.imageThumb;
 }
